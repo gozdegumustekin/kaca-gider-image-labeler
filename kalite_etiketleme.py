@@ -212,60 +212,119 @@ PAGE = r"""
 <title>Kaca Gider — Kalite Etiketleme</title>
 <style>
   :root{
-    --bg:#15171c; --panel:#1f232b; --line:#2c313b; --text:#e8eaed; --muted:#9aa3b2;
+    --bg:#0d0f14; --bg2:#12151c; --panel:#191d26; --panel2:#1f2430;
+    --line:#2a3140; --text:#eef1f6; --muted:#8b95a7; --accent:#5b8cff;
+    --radius:16px; --shadow:0 10px 30px rgba(0,0,0,.35);
   }
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--text);
-       font-family:system-ui,Segoe UI,Roboto,Arial,sans-serif;}
-  header{display:flex;align-items:center;gap:16px;padding:12px 18px;
-         border-bottom:1px solid var(--line);background:var(--panel);
-         position:sticky;top:0;z-index:5;flex-wrap:wrap}
-  header h1{font-size:16px;margin:0;font-weight:600;letter-spacing:.3px}
-  select{background:#11131a;color:var(--text);border:1px solid var(--line);
-         border-radius:8px;padding:6px 10px;font-size:14px}
-  .counts{display:flex;gap:10px;margin-left:auto;flex-wrap:wrap}
-  .pill{background:#11131a;border:1px solid var(--line);border-radius:999px;
-        padding:5px 12px;font-size:13px;display:flex;gap:6px;align-items:center}
-  .dot{width:9px;height:9px;border-radius:50%}
-  .remaining{font-size:13px;color:var(--muted)}
-  main{max-width:920px;margin:0 auto;padding:18px;display:flex;
-       flex-direction:column;align-items:center;gap:16px}
-  .stage{width:100%;background:var(--panel);border:1px solid var(--line);
-         border-radius:16px;overflow:hidden;display:flex;align-items:center;
-         justify-content:center;min-height:60vh}
-  .stage img{max-width:100%;max-height:74vh;display:block}
-  .fname{font-size:12px;color:var(--muted);word-break:break-all;text-align:center}
-  .btns{display:flex;gap:14px;width:100%;max-width:720px}
-  .btn{flex:1;border:none;border-radius:14px;padding:18px 10px;cursor:pointer;
-       color:#fff;font-size:18px;font-weight:700;transition:transform .06s ease,
-       filter .15s ease;display:flex;flex-direction:column;gap:4px;align-items:center}
-  .btn small{font-size:12px;font-weight:500;opacity:.85}
-  .btn:hover{filter:brightness(1.08)}
-  .btn:active{transform:scale(.96)}
-  .toolbar{display:flex;gap:10px}
-  .ghost{background:#272c36;color:var(--text);border:1px solid var(--line);
-          border-radius:12px;padding:10px 16px;font-size:14px;cursor:pointer}
-  .ghost:hover{background:#30363f}
-  .hint{font-size:12px;color:var(--muted);text-align:center;line-height:1.7}
-  .hint kbd{background:#11131a;border:1px solid var(--line);border-radius:6px;
-            padding:1px 7px;font-size:12px}
-  .done{font-size:20px;text-align:center;padding:40px;color:var(--muted)}
-  .flash{position:fixed;inset:0;pointer-events:none;opacity:0;
+  html,body{height:100%}
+  body{margin:0;overflow:hidden;color:var(--text);
+       font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+       display:flex;flex-direction:column;
+       background:
+         radial-gradient(1200px 600px at 80% -10%, #1a2030 0%, transparent 60%),
+         radial-gradient(900px 500px at 0% 110%, #161b26 0%, transparent 55%),
+         var(--bg);}
+
+  /* ---------- HEADER ---------- */
+  header{display:flex;align-items:center;gap:18px;padding:14px 24px;
+         border-bottom:1px solid var(--line);
+         background:linear-gradient(180deg,var(--bg2),rgba(18,21,28,.6));
+         backdrop-filter:blur(6px);flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:700;
+         letter-spacing:.2px}
+  .brand .logo{font-size:22px}
+  .catwrap{display:flex;align-items:center;gap:9px}
+  .catwrap label{font-size:13px;color:var(--muted);text-transform:uppercase;
+                 letter-spacing:.12em}
+  select{background:var(--panel2);color:var(--text);border:1px solid var(--line);
+         border-radius:10px;padding:10px 14px;font-size:16px;font-weight:600;
+         cursor:pointer;outline:none}
+  select:focus{border-color:var(--accent)}
+
+  .counts{display:flex;gap:12px;margin-left:auto;flex-wrap:wrap}
+  .pill{background:var(--panel);border:1px solid var(--line);border-radius:14px;
+        padding:9px 14px;min-width:118px}
+  .pill .top{display:flex;align-items:center;gap:8px;font-size:14px}
+  .pill .dot{width:11px;height:11px;border-radius:50%;flex:none}
+  .pill .nm{font-weight:600}
+  .pill .num{margin-left:auto;font-variant-numeric:tabular-nums}
+  .pill .num b{font-size:16px}
+  .pill .num .of{color:var(--muted);font-size:13px}
+  .pill .bar{height:6px;border-radius:999px;background:#0c0f15;margin-top:8px;overflow:hidden}
+  .pill .bar>i{display:block;height:100%;border-radius:999px;transition:width .25s ease}
+
+  /* ---------- MAIN ---------- */
+  main{flex:1;min-height:0;display:flex;flex-direction:column;gap:14px;
+       width:100%;max-width:1240px;margin:0 auto;padding:18px 24px 22px}
+
+  .stage{flex:1;min-height:0;position:relative;border-radius:var(--radius);
+         border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden;
+         background:
+           linear-gradient(180deg,#0f1218,#0b0d12),
+           repeating-linear-gradient(45deg,#0e1117 0 12px,#0c0f14 12px 24px);
+         display:flex;align-items:center;justify-content:center}
+  .stage img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+  .badge-cat{position:absolute;top:14px;left:14px;background:rgba(10,12,17,.72);
+             border:1px solid var(--line);border-radius:999px;padding:6px 14px;
+             font-size:14px;font-weight:600;letter-spacing:.04em;backdrop-filter:blur(4px)}
+  .done{font-size:24px;text-align:center;padding:40px;color:var(--muted);line-height:1.6}
+
+  .fname{font-size:13px;color:var(--muted);text-align:center;
+         white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  /* ---------- BUTTONS ---------- */
+  .btns{display:flex;gap:16px;width:100%}
+  .btn{flex:1;border:none;border-radius:18px;padding:22px 14px;cursor:pointer;
+       color:#fff;display:flex;align-items:center;justify-content:center;gap:14px;
+       font-size:24px;font-weight:800;letter-spacing:.3px;position:relative;
+       box-shadow:0 8px 20px rgba(0,0,0,.30);
+       transition:transform .07s ease,filter .15s ease,box-shadow .15s ease}
+  .btn .key{display:inline-flex;align-items:center;justify-content:center;
+            width:38px;height:38px;border-radius:11px;background:rgba(0,0,0,.22);
+            font-size:20px;font-weight:800;flex:none}
+  .btn:hover{filter:brightness(1.07);box-shadow:0 12px 26px rgba(0,0,0,.40)}
+  .btn:active{transform:translateY(2px) scale(.985)}
+
+  .toolbar{display:flex;gap:12px;justify-content:center}
+  .ghost{background:var(--panel2);color:var(--text);border:1px solid var(--line);
+          border-radius:12px;padding:12px 22px;font-size:15px;font-weight:600;
+          cursor:pointer;transition:background .15s ease}
+  .ghost:hover{background:#28303d}
+
+  .hint{font-size:14px;color:var(--muted);text-align:center;line-height:1.9}
+  .hint kbd{background:var(--panel2);border:1px solid var(--line);border-radius:7px;
+            padding:2px 9px;font-size:13px;font-weight:600;color:var(--text)}
+  .hint b{color:var(--text)}
+
+  .flash{position:fixed;inset:0;pointer-events:none;opacity:0;z-index:50;
          transition:opacity .12s ease}
-  .prog{height:6px;background:#11131a;border-radius:999px;overflow:hidden;width:100%;margin-top:5px}
-  .prog>i{display:block;height:100%}
+
+  @media (max-width:680px){
+    .btn{font-size:19px;padding:18px 8px;gap:8px}
+    .btn .key{width:30px;height:30px;font-size:16px}
+    .counts{width:100%;margin-left:0}
+    .pill{flex:1;min-width:0}
+  }
 </style>
 </head>
 <body>
 <div class="flash" id="flash"></div>
+
 <header>
-  <h1>🏠 Kaca Gider — Kalite Etiketleme</h1>
-  <select id="cat"></select>
-  <span class="remaining" id="remaining"></span>
+  <div class="brand"><span class="logo">🏠</span> Kalite Etiketleme</div>
+  <div class="catwrap">
+    <label>Kategori</label>
+    <select id="cat"></select>
+  </div>
   <div class="counts" id="counts"></div>
 </header>
+
 <main>
-  <div class="stage" id="stage"><div class="done">Yukleniyor…</div></div>
+  <div class="stage" id="stage">
+    <div class="badge-cat" id="badgeCat" style="display:none"></div>
+    <div class="done">Yukleniyor…</div>
+  </div>
   <div class="fname" id="fname"></div>
   <div class="btns" id="btns"></div>
   <div class="toolbar">
@@ -294,7 +353,7 @@ function renderButtons(){
   LABELS.forEach(l=>{
     const el = document.createElement("button");
     el.className = "btn"; el.style.background = l.color;
-    el.innerHTML = `${l.tr}<small>tuş: ${l.key}</small>`;
+    el.innerHTML = `<span class="key">${l.key}</span><span>${l.tr}</span>`;
     el.onclick = ()=> label(l.name);
     b.appendChild(el);
   });
@@ -304,28 +363,37 @@ function renderButtons(){
 }
 
 function renderCounts(c, remaining){
-  $("#remaining").textContent = `Kalan: ${remaining}`;
   const box = $("#counts"); box.innerHTML = "";
   LABELS.forEach(l=>{
     const n = c[l.name] || 0;
     const pct = Math.min(100, Math.round(n/TARGET*100));
     const wrap = document.createElement("div");
     wrap.className = "pill";
-    wrap.innerHTML = `<span class="dot" style="background:${l.color}"></span>
-      ${l.tr}: <b>${n}</b><span style="color:var(--muted)">/${TARGET}</span>`;
+    wrap.innerHTML =
+      `<div class="top">
+         <span class="dot" style="background:${l.color}"></span>
+         <span class="nm">${l.tr}</span>
+         <span class="num"><b>${n}</b><span class="of"> / ${TARGET}</span></span>
+       </div>
+       <div class="bar"><i style="width:${pct}%;background:${l.color}"></i></div>`;
     box.appendChild(wrap);
   });
+  // kalan sayisini kategori secimine yansit
+  const opt = [...$("#cat").options].find(o=>o.value===category);
+  if(opt) opt.textContent = `${category} (kalan ${remaining})`;
 }
 
 function show(fn){
   const stage = $("#stage");
+  const badge = `<div class="badge-cat" id="badgeCat">${category||""}</div>`;
   if(!fn){
-    stage.innerHTML = `<div class="done">🎉 Bu kategori bitti! Üstten başka kategori seç.</div>`;
+    stage.innerHTML = badge +
+      `<div class="done">🎉 Bu kategori bitti!<br>Üstten başka kategori seç.</div>`;
     $("#fname").textContent = "";
     current = null; return;
   }
   current = fn;
-  stage.innerHTML = `<img src="${imgUrl(category, fn)}" alt="">`;
+  stage.innerHTML = badge + `<img src="${imgUrl(category, fn)}" alt="">`;
   $("#fname").textContent = fn;
   // sonrakini onceden yukle (akici gecis)
   if(deck[0]){ const p = new Image(); p.src = imgUrl(category, deck[0]); }
@@ -333,7 +401,7 @@ function show(fn){
 
 function flash(color){
   const f = $("#flash");
-  f.style.background = color; f.style.opacity = "0.22";
+  f.style.background = color; f.style.opacity = "0.20";
   setTimeout(()=>{ f.style.opacity = "0"; }, 120);
 }
 

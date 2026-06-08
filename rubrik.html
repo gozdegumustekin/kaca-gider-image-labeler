@@ -1,0 +1,311 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalite Etiketleme Rubriği — Kaça Gider</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Spectral:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1c1a17; --muted:#6b645b; --line:#e2dcd2; --paper:#fbf8f3; --card:#ffffff;
+    --kotu:#c0392b; --kotu-bg:#fbeae8; --normal:#b8860b; --normal-bg:#fbf2dd;
+    --iyi:#2f7d4f; --iyi-bg:#e6f3ea; --rule:#3a3833;
+    --serif:'Fraunces',Georgia,'Times New Roman',serif;
+    --body:'Spectral',Georgia,serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);
+       line-height:1.55;font-size:15.5px}
+  .wrap{max-width:1000px;margin:0 auto;padding:48px 36px 80px}
+
+  header.top{border-bottom:3px solid var(--ink);padding-bottom:18px;margin-bottom:8px}
+  .kicker{font-family:var(--body);font-size:12px;letter-spacing:.22em;
+          text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+  h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:1.02;
+     margin:0;letter-spacing:-.01em}
+  .sub{color:var(--muted);margin:10px 0 0;max-width:62ch}
+
+  h2{font-family:var(--serif);font-weight:600;font-size:25px;margin:46px 0 4px;
+     letter-spacing:-.01em}
+  h2 .no{color:var(--muted);font-weight:500;margin-right:.4em}
+  .lead{color:var(--muted);margin:0 0 18px}
+
+  /* ilkeler / kurallar kutusu */
+  .principles{background:var(--card);border:1px solid var(--line);border-radius:12px;
+              padding:22px 26px;margin:22px 0 6px;
+              box-shadow:0 1px 0 rgba(0,0,0,.02)}
+  .principles ol{margin:0;padding-left:1.25em}
+  .principles li{margin:7px 0}
+  .principles b{font-family:var(--body)}
+  .tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;
+       border-radius:999px;letter-spacing:.02em;vertical-align:1px}
+  .tag.k{background:var(--kotu-bg);color:var(--kotu)}
+  .tag.n{background:var(--normal-bg);color:var(--normal)}
+  .tag.i{background:var(--iyi-bg);color:var(--iyi)}
+  .tag.skip{background:#eceae5;color:#5c574e}
+
+  /* kategori başlığı */
+  .cat{margin-top:54px}
+  .cat-head{display:flex;align-items:baseline;gap:14px;border-bottom:1px solid var(--line);
+            padding-bottom:10px}
+  .cat-head h2{margin:0}
+  .cat-note{color:var(--muted);font-size:14px}
+
+  /* 3 sınıf kartı */
+  .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;
+        overflow:hidden;display:flex;flex-direction:column;break-inside:avoid}
+  .card-h{padding:12px 16px;font-family:var(--serif);font-weight:600;font-size:18px;
+          color:#fff;display:flex;align-items:center;justify-content:space-between}
+  .card.k .card-h{background:var(--kotu)} .card.n .card-h{background:var(--normal)}
+  .card.i .card-h{background:var(--iyi)}
+  .card-h .ord{font-family:var(--body);font-weight:600;font-size:13px;opacity:.85}
+  .card ul{margin:0;padding:14px 16px 16px 30px;flex:1}
+  .card li{margin:6px 0;font-size:14px}
+
+  /* çapa görsel slotu */
+  .slot{margin:0 14px 14px;border:2px dashed var(--line);border-radius:10px;
+        background:repeating-linear-gradient(45deg,#fafafa,#fafafa 8px,#f4f1ea 8px,#f4f1ea 16px);
+        min-height:96px;display:flex;align-items:center;justify-content:center;
+        flex-wrap:wrap;gap:6px;text-align:center;color:var(--muted);font-size:12.5px;padding:10px}
+  .slot:has(img){border-style:solid;background:#fff;padding:6px}
+  .slot img{height:92px;width:auto;max-width:100%;border-radius:6px;object-fit:cover;display:block}
+
+  .footnote{margin-top:46px;border-top:1px solid var(--line);padding-top:18px;
+            color:var(--muted);font-size:13.5px}
+
+  @media(max-width:760px){ .grid{grid-template-columns:1fr} h1{font-size:32px} }
+  @media print{
+    body{background:#fff;font-size:11.5px}
+    .wrap{padding:0;max-width:none}
+    .cat{break-inside:avoid;margin-top:26px}
+    .principles{box-shadow:none}
+    h1{font-size:30px}
+    a{display:none}
+  }
+</style>
+
+<div class="wrap">
+
+<header class="top">
+  <p class="kicker">Kaça Gider · Görsel Kalite Modeli</p>
+  <h1>Kalite Etiketleme Rubriği</h1>
+  <p class="sub">Mutfak, banyo ve salon/yatak odası fotoğraflarını
+  <b>kötü · normal · iyi</b> olarak tutarlı biçimde etiketlemek için referans kılavuz.
+  Etiketlemeye başlamadan oku; her ~100 fotoğrafta çapalara dönüp kendini yeniden kalibre et.</p>
+</header>
+
+<h2><span class="no">A.</span> Temel İlkeler</h2>
+<p class="lead">Bunlar kategori fark etmeksizin her karar için geçerli.</p>
+<div class="principles">
+  <ol>
+    <li><b>Odayı puanla, fotoğrafı değil.</b> Bulanıklık, karanlık çekim, watermark,
+        drone açısı, kırpık kare — bunlar <i>foto</i> kalitesidir, <i>oda</i> kalitesi değil.
+        Oda görülemiyorsa <span class="tag skip">ATLA</span>, zorla etiketleme.</li>
+    <li><b>Sıralı ölç.</b> kötü &lt; normal &lt; iyi tek bir eksen. Bir kareyi
+        iyi↔kötü karıştırmak büyük hata; komşu sınıfı (normal↔iyi) karıştırmak küçük hata.</li>
+    <li><b>Kararsızsan → <span class="tag n">NORMAL</span>.</b> Orta sınıf güvenli liman;
+        uç sınıflara ancak net işaret varsa git.</li>
+    <li><b>Öncelik sırası:</b> yenileme/yapısal durum &gt; temizlik/bakım &gt; dekor/eşya.
+        Yenilenmiş ama dağınık bir oda, eski ama toplu bir odadan iyidir.</li>
+    <li><b>Boş oda?</b> Yüzeylere bak: zemin, duvar, tezgah/dolap, tesisat, ışık.
+        Eşya yokluğu tek başına "kötü" değildir.</li>
+    <li><b>~3 saniye kuralı.</b> İlk izlenim genelde doğrudur; aşırı düşünme,
+        akışı bozma. Sınırda kalırsan kurala (madde 3) güven.</li>
+  </ol>
+</div>
+
+<h2><span class="no">B.</span> Çapa Görsel Nasıl Seçilir</h2>
+<p class="lead">Aşağıdaki her kart için kendi veri setinden 2–3 örnek koyacaksın.</p>
+<div class="principles">
+  <ol>
+    <li><b>Kendi verinden seç</b> — internetten değil. Çapalar senin amatör ilan
+        fotoğraflarının dağılımını yansıtmalı.</li>
+    <li><b>En tipik örneği seç, en ucu değil.</b> Sınıfın "tam ortası" gibi duran kareyi
+        koy ki sınır net otursun.</li>
+    <li><b>Sınır vakaları işaretle.</b> "Bu neredeyse normal ama şu yüzden kötü" diyebildiğin
+        bir-iki örnek, en çok zorlandığın yeri sabitler.</li>
+  </ol>
+</div>
+
+<!-- ============ MUTFAK ============ -->
+<section class="cat">
+  <div class="cat-head">
+    <h2 style="margin:0"><span class="no">1.</span> Mutfak</h2>
+    <span class="cat-note">Bakılacak: dolap · tezgah · ankastre/beyaz eşya · fayans · ışık</span>
+  </div>
+  <div class="grid">
+    <div class="card k">
+      <div class="card-h">Kötü <span class="ord">0</span></div>
+      <ul>
+        <li>Eski/yıpranmış, sökük ya da kabarmış dolaplar</li>
+        <li>Eski laminat tezgah; lekeli, çizik, yanık izli</li>
+        <li>Ankastre yok veya çok eski beyaz eşya</li>
+        <li>Çatlak/kırık, eski desenli fayans</li>
+        <li>Sarı/loş ışık, su lekesi veya küf izi, dağınıklık</li>
+      </ul>
+      <div class="slot">
+        <img src="capalar/mutfak_kotu_1.jpg">
+        <img src="capalar/mutfak_kotu_2.jpg">
+      </div>
+    </div>
+    <div class="card n">
+      <div class="card-h">Normal <span class="ord">1</span></div>
+      <ul>
+        <li>Temiz ve işlevsel ama sıradan</li>
+        <li>Standart laminat dolap, düz tezgah</li>
+        <li>Temel beyaz eşya, nötr fayans</li>
+        <li>Yenilenmemiş ama bakımlı; göze batan kusur yok</li>
+        <li>Ne çekici ne itici — "idare eder"</li>
+      </ul>
+      <div class="slot">
+        <img src="capalar/mutfak_normal_1.jpg">
+        <img src="capalar/mutfak_normal_2.jpg">
+      </div>
+    </div>
+    <div class="card i">
+      <div class="card-h">İyi <span class="ord">2</span></div>
+      <ul>
+        <li>Yenilenmiş / modern görünüm</li>
+        <li>Granit–quartz–kompozit tezgah</li>
+        <li>Ankastre set, ada mutfak veya şık dolap</li>
+        <li>İyi aydınlatma, ferah ve düzenli</li>
+        <li>Kaliteli malzeme hissi</li>
+      </ul>
+      <div class="slot">
+        <img src="capalar/mutfak_iyi_1.jpg">
+        <img src="capalar/mutfak_iyi_2.jpg">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BANYO ============ -->
+<section class="cat">
+  <div class="cat-head">
+    <h2 style="margin:0"><span class="no">2.</span> Banyo / Tuvalet</h2>
+    <span class="cat-note">Bakılacak: fayans · armatür · vitrifiye · küf/leke · ışık</span>
+  </div>
+  <div class="grid">
+    <div class="card k">
+      <div class="card-h">Kötü <span class="ord">0</span></div>
+      <ul>
+        <li>Eski/lekeli fayans, dökülmüş derz</li>
+        <li>Paslı veya kireçlenmiş armatür</li>
+        <li>Eski klozet/lavabo, sararmış vitrifiye</li>
+        <li>Küf, su lekesi, nem hasarı</li>
+        <li>Dar/köhne his, kötü ışık, eksik-kırık parça</li>
+      </ul>
+      <div class="slot">
+        <img src="capalar/banyo_kotu_1.jpg">
+        <img src="capalar/banyo_kotu_2.jpg">
+      </div>
+    </div>
+    <div class="card n">
+      <div class="card-h">Normal <span class="ord">1</span></div>
+      <ul>
+        <li>Temiz, işlevsel, bakımlı</li>
+        <li>Standart fayans ve armatür</li>
+        <li>Sıradan ama kusursuz vitrifiye</li>
+        <li>Yenilenmemiş ama leke/küf yok</li>
+        <li>"Sorun yok" ama dikkat de çekmiyor</li>
+      </ul>
+      <div class="slot">
+        <img src="capalar/banyo_normal_1.jpg">
+        <img src="capalar/banyo_normal_2.jpg">
+      </div>
+    </div>
+    <div class="card i">
+      <div class="card-h">İyi <span class="ord">2</span></div>
+      <ul>
+        <li>Yenilenmiş, modern fayans</li>
+        <li>Duşakabin / ankastre batarya</li>
+        <li>Kaliteli vitrifiye, çift lavabo olabilir</li>
+        <li>İyi ışık, ferah, temiz hat</li>
+        <li>"Otel banyosu" hissi</li>
+      </ul>
+      <div class="slot">
+        <img src="capalar/banyo_iyi_1.jpg">
+        <img src="capalar/banyo_iyi_2.jpg">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SALON / ODA ============ -->
+<section class="cat">
+  <div class="cat-head">
+    <h2 style="margin:0"><span class="no">3.</span> Salon / Yatak Odası</h2>
+    <span class="cat-note">Bakılacak: zemin · duvar · ışık/pencere · ferahlık · genel düzen</span>
+  </div>
+  <div class="grid">
+    <div class="card k">
+      <div class="card-h">Kötü <span class="ord">0</span></div>
+      <ul>
+        <li>Eski/hasarlı zemin (eski parke, lino, çizik)</li>
+        <li>Duvarda leke, çatlak, eskimiş boya</li>
+        <li>Karanlık, dar veya köhne his</li>
+        <li>Aşırı dağınık/yığılmış eşya</li>
+        <li>Genel bakımsızlık izlenimi</li>
+      </ul>
+      <div class="slot">
+        <img src="capalar/salon_kotu_1.jpg">
+        <img src="capalar/salon_kotu_2.jpg">
+      </div>
+    </div>
+    <div class="card n">
+      <div class="card-h">Normal <span class="ord">1</span></div>
+      <ul>
+        <li>Temiz, düzenli, standart</li>
+        <li>Laminat parke gibi sıradan zemin</li>
+        <li>Nötr duvar, normal ışık</li>
+        <li>İşlevsel ama yenilenmemiş dekor</li>
+        <li>Bakımlı ama dikkat çekmeyen</li>
+      </ul>
+      <div class="slot">
+        <img src="capalar/salon_normal_1.jpg">
+        <img src="capalar/salon_normal_2.jpg">
+      </div>
+    </div>
+    <div class="card i">
+      <div class="card-h">İyi <span class="ord">2</span></div>
+      <ul>
+        <li>Yenilenmiş, modern zemin</li>
+        <li>Ferah ve aydınlık, geniş pencere</li>
+        <li>Şık/düzenli dekor veya temiz boş hâl</li>
+        <li>Yüksek tavan / havadar his</li>
+        <li>Kaliteli malzeme ve bütünlük</li>
+      </ul>
+      <div class="slot">
+        <img src="capalar/salon_iyi_1.jpg">
+        <img src="capalar/salon_iyi_2.jpg">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ KÖŞE DURUMLAR ============ -->
+<h2><span class="no">C.</span> Köşe Durum Kuralları</h2>
+<p class="lead">En çok burada tereddüt edilir; kararı baştan sabitle.</p>
+<div class="principles">
+  <ol>
+    <li><b>Foto sorunu var</b> (watermark, çok karanlık, bulanık, drone, kırpık):
+        <span class="tag skip">ATLA</span> — oda kalitesi değerlendirilemez.</li>
+    <li><b>Tek karede yarısı iyi yarısı kötü:</b> baskın yüzeye / genel izlenime göre
+        o kare için tek karar ver. (Aynı odanın başka karesi farklı çıkabilir, sorun değil.)</li>
+    <li><b>Yeni ama zevksiz</b> vs <b>eski ama bakımlı:</b> yenileme öncelikli →
+        yeni olan daha yüksek sınıf.</li>
+    <li><b>Lüks ama dağınık:</b> yapı öncelikli → <span class="tag i">İYİ</span>
+        kalır; ancak aşırı kir/hasar varsa bir basamak düşür.</li>
+    <li><b>Net karar çıkmıyor:</b> <span class="tag n">NORMAL</span>. (Tekrar: orta sınıf güvenli.)</li>
+  </ol>
+</div>
+
+<p class="footnote">
+  <b>Kalibrasyon hatırlatması:</b> Uzun oturumlarda algın kayar — "normal"in eşiği yükselip
+  alçalabilir. Her ~100 fotoğrafta çapa görsellerine bir saniye dönüp gözünü yeniden ayarla.
+  Ayrıca bu rubriği projenin raporuna ekle: "etiketleme şu açıkça tanımlı kriterlere göre yapıldı"
+  demek, sonuçların bilimsel savunulabilirliğini güçlendirir.
+</p>
+
+</div>
