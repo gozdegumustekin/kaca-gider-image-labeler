@@ -1,0 +1,27 @@
+# Yerel yapilandirma (kisisel yollar icerir)
+config.json
+
+# Etiketleme kaydi
+_etiketleme_kaydi.json
+
+# Goruntu verisi (repoya girmemeli)
+altin_veri/
+kalite_etiketli/
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.bmp
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Isletim sistemi / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

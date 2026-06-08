@@ -1,0 +1,14 @@
+{
+  "_aciklama": "Yollari kendi bilgisayarina gore duzenle. Windows'ta duz slash (/) kullanabilirsin. mode: 'move' = tasi (deste kuculur, otomatik devam), 'copy' = orijinalleri koru.",
+  "source_dir": "C:\\Users\\gozde\\OneDrive\\Masaüstü\\KacaGider\\altin_veri",
+  "output_dir": "C:\\Users\\gozde\\OneDrive\\Masaüstü\\KacaGider\\kalite_etiketli",
+  "categories": ["mutfak", "banyo", "salon"],
+  "labels": [
+    {"key": "1", "name": "Kotu",   "tr": "Kotu",   "color": "#e23b3b"},
+    {"key": "2", "name": "Normal", "tr": "Normal", "color": "#d9a221"},
+    {"key": "3", "name": "Iyi",    "tr": "Iyi",    "color": "#2faa55"}
+  ],
+  "mode": "move",
+  "target_per_label": 900,
+  "image_extensions": [".jpg", ".jpeg", ".png", ".webp", ".bmp"]
+}
