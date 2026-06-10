@@ -20,6 +20,7 @@ import os
 import io
 import json
 import shutil
+import random
 import webbrowser
 import threading
 from pathlib import Path
@@ -49,6 +50,7 @@ DEFAULT_CONFIG = {
     {"key": "3", "name": "Iyi",    "tr": "Iyi",    "color": "#2faa55"}
   ],
   "mode": "move",
+  "shuffle": True,
   "target_per_label": 900,
   "image_extensions": [".jpg", ".jpeg", ".png", ".webp", ".bmp"]
 }
@@ -78,6 +80,7 @@ CATEGORIES = CFG["categories"]
 LABELS = CFG["labels"]
 LABEL_NAMES = [l["name"] for l in LABELS]
 MODE = CFG.get("mode", "move").lower()
+SHUFFLE = bool(CFG.get("shuffle", True))
 TARGET = int(CFG.get("target_per_label", 900))
 EXTS = {e.lower() for e in CFG.get("image_extensions", DEFAULT_CONFIG["image_extensions"])}
 
@@ -511,6 +514,8 @@ def api_deck():
     if cat not in CATEGORIES:
         abort(400)
     items = list_source_images(cat)
+    if SHUFFLE:
+        random.shuffle(items)
     return jsonify({
         "items": items,
         "remaining": len(items),
